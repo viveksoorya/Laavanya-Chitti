@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary:#2D8A7C; --primary-light:#E8F5F2; --primary-mid:#5FB4A2;
+    --accent:#F28B6C; --accent-hover:#D97A5E; --accent-light:#FEF0EA;
+    --bg:#F7F5F0; --gold:#D4A853;
+    --text:#2C2C2C; --muted:#8C8C8C; --border:#E5E0D8; --surface:#FFFFFF;
+    --green:#2D8A7C; --green-bg:#E8F5F2;
+  }
+  body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+  .app { display:flex; flex-direction:column; min-height:100vh; }
+  .header { background:var(--primary); padding:14px 24px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; }
+  .header-brand { display:flex; align-items:center; gap:10px; }
+  .header-logo { width:36px; height:36px; background:var(--primary-mid); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:20px; }
+  .header-title { font-family:'Noto Serif',serif; color:#fff; font-size:18px; font-weight:600; }
+  .header-sub { color:#C7E6DF; font-size:11px; margin-top:1px; }
+  .header-nav { display:flex; gap:4px; }
+  .nav-btn { padding:7px 14px; border-radius:6px; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; background:transparent; color:rgba(255,255,255,0.65); transition:all 0.15s; text-decoration:none; }
+  .nav-btn:hover { background:rgba(255,255,255,0.1); color:#fff; }
+  .section-pad { padding:40px 24px; }
+  .section-title { font-family:'Noto Serif',serif; font-size:26px; font-weight:700; color:var(--primary); text-align:center; margin-bottom:8px; }
+  .section-sub { text-align:center; font-size:14px; color:var(--muted); margin-bottom:28px; max-width:600px; margin-left:auto; margin-right:auto; }
+  .section-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+
+  /* Hero */
+  .hero { background:linear-gradient(135deg, var(--primary) 0%, #57A99A 100%); padding:64px 24px; text-align:center; color:#fff; }
+  .hero-emoji { font-size:56px; margin-bottom:12px; display:block; }
+  .hero h1 { font-family:'Noto Serif',serif; font-size:40px; font-weight:700; margin-bottom:8px; }
+  .hero .hero-te { font-size:24px; color:#C7E6DF; font-family:'Noto Serif',serif; margin-bottom:12px; }
+  .hero p { font-size:15px; max-width:600px; margin:0 auto; opacity:0.9; line-height:1.6; }
+  .hero .hero-actions { margin-top:24px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .hero-btn { padding:10px 24px; border-radius:8px; border:none; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:500; cursor:pointer; text-decoration:none; transition:0.15s; }
+  .hero-btn-primary { background:var(--accent); color:#fff; }
+  .hero-btn-primary:hover { background:var(--accent-hover); }
+  .hero-btn-secondary { background:rgba(255,255,255,0.15); color:#fff; backdrop-filter:blur(4px); }
+  .hero-btn-secondary:hover { background:rgba(255,255,255,0.25); }
+
+  /* Plans */
+  .plans-bg { background:var(--bg); }
+  .plans-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; max-width:1100px; margin:0 auto; }
+  .plan-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; transition:all 0.15s; }
+  .plan-card:hover { border-color:var(--primary); box-shadow:0 4px 20px rgba(45,138,124,0.1); transform:translateY(-2px); }
+  .plan-card.coming-soon { opacity:0.75; }
+  .plan-card.coming-soon:hover { transform:none; }
+  .plan-head { background:linear-gradient(135deg, var(--primary) 0%, #57A99A 100%); padding:18px 20px; color:#fff; }
+  .plan-head .plan-emoji { font-size:28px; display:block; margin-bottom:4px; }
+  .plan-head .plan-name { font-family:'Noto Serif',serif; font-size:20px; font-weight:700; }
+  .plan-head .plan-name-te { font-size:13px; color:#C7E6DF; margin-top:2px; }
+  .plan-head .plan-tag { display:inline-block; margin-top:6px; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600; }
+  .plan-tag.popular { background:var(--accent); color:#fff; }
+  .plan-tag.premium { background:var(--gold); color:#fff; }
+  .plan-tag.coming { background:rgba(255,255,255,0.2); color:#C7E6DF; }
+  .plan-body { padding:18px 20px; }
+  .plan-detail { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); font-size:13px; }
+  .plan-detail:last-of-type { border-bottom:none; }
+  .plan-detail .label { color:var(--muted); }
+  .plan-detail .value { font-weight:600; }
+  .plan-detail .value.primary { color:var(--primary); }
+  .plan-detail .value.accent { color:var(--accent); }
+  .plan-detail .value.gold { color:var(--gold); }
+  .plan-cta { display:block; margin-top:14px; padding:10px; text-align:center; background:var(--primary); color:#fff; border-radius:8px; text-decoration:none; font-size:13px; font-weight:500; transition:0.15s; }
+  .plan-cta:hover { background:var(--primary-mid); }
+  .plan-cta.wa { background:#25D366; }
+  .plan-cta.wa:hover { opacity:0.9; }
+
+  /* Why us */
+  .why-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; max-width:900px; margin:0 auto; }
+  .why-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 18px; text-align:center; }
+  .why-icon { font-size:32px; display:block; margin-bottom:8px; }
+  .why-title { font-weight:600; font-size:14px; margin-bottom:4px; }
+  .why-desc { font-size:13px; color:var(--muted); line-height:1.5; }
+
+  /* Contact */
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:800px; margin:0 auto; }
+  .contact-info { display:flex; flex-direction:column; gap:16px; }
+  .contact-item { display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--surface); border:1px solid var(--border); border-radius:10px; }
+  .contact-icon { width:40px; height:40px; border-radius:50%; background:var(--primary-light); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+  .contact-label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
+  .contact-value { font-size:14px; font-weight:500; margin-top:1px; }
+  .contact-value a { color:var(--primary); text-decoration:none; }
+  .contact-value a:hover { text-decoration:underline; }
+  .contact-photo-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  .contact-photo-card .placeholder { height:200px; background:linear-gradient(135deg, var(--primary-light), var(--gold)); display:flex; align-items:center; justify-content:center; color:var(--primary); font-size:16px; font-weight:500; flex-direction:column; gap:8px; }
+  .contact-photo-card .placeholder .big { font-size:40px; }
+  .contact-photo-card .caption { padding:10px 14px; font-size:12px; color:var(--muted); text-align:center; }
+  .wa-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 18px; background:#25D366; color:#fff; border:none; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; cursor:pointer; text-decoration:none; transition:0.15s; }
+  .wa-btn:hover { opacity:0.9; }
+
+  /* Footer */
+  .footer { background:var(--primary); color:rgba(255,255,255,0.7); text-align:center; padding:20px 24px; font-size:13px; line-height:1.6; }
+  .footer .store-name { color:#fff; font-weight:600; font-family:'Noto Serif',serif; }
+  .footer a { color:var(--primary-mid); text-decoration:none; }
+  .footer a:hover { text-decoration:underline; }
+
+  /* Toast */
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--text); color:#fff; padding:10px 20px; border-radius:8px; font-size:13px; z-index:300; opacity:0; transition:opacity 0.3s; pointer-events:none; }
+  .toast.show { opacity:1; }
+
+  @media (max-width:768px) {
+    .hero h1 { font-size:30px; }
+    .hero .hero-te { font-size:20px; }
+    .plans-grid { grid-template-columns:1fr; max-width:400px; }
+    .contact-grid { grid-template-columns:1fr; }
+    .section-pad { padding:30px 16px; }
+    .header-title { font-size:15px; }
+    .nav-btn { font-size:11px; padding:6px 10px; }
+  }
+  @media (max-width:480px) {
+    .hero h1 { font-size:26px; }
+    .hero { padding:40px 16px; }
+    .header { padding:10px 14px; }
+    .header-nav { gap:2px; }
+    .nav-btn { font-size:10px; padding:5px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <div class="header-brand">
+      <div class="header-logo">🤝</div>
+      <div>
+        <div class="header-title">Laavanya Chitti</div>
+        <div class="header-sub">మీ నమ్మకమైన చిట్టి కేంద్రం</div>
+      </div>
+    </div>
+    <div class="header-nav">
+      <a class="nav-btn" href="#plans">📋 Plans</a>
+      <a class="nav-btn" href="#contact">📞 Contact</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <span class="hero-emoji">🤝</span>
+    <h1>Laavanya Chitti</h1>
+    <div class="hero-te">లావణ్య చిట్టి</div>
+    <p>A simple, transparent, and rewarding chitti service. First come, first served — the earlier you join, the earlier your turn.</p>
+    <p style="opacity:0.8;font-size:14px;margin-top:6px">సరళమైన, పారదర్శకమైన మరియు లాభదాయకమైన చిట్టి సేవ. ముందు వచ్చిన వారికి ముందు అవకాశం.</p>
+    <div class="hero-actions">
+      <a class="hero-btn hero-btn-primary" href="#plans">View Plans</a>
+      <a class="hero-btn hero-btn-secondary" href="#contact">Contact Us</a>
+    </div>
+  </div>
+
+  <!-- Plans -->
+  <div id="plans" class="section-pad plans-bg">
+    <div class="section-title">📋 Our Chitti Plans</div>
+    <div class="section-sub">Choose the chitti that fits your needs — simple, transparent, and community-driven.<br>మీ అవసరాలకు తగిన చిట్టిని ఎంచుకోండి — సరళమైన, పారదర్శకమైన.</div>
+
+    <div class="plans-grid" id="plans-grid"></div>
+  </div>
+
+  <!-- Why us -->
+  <div id="why" class="section-pad">
+    <div class="section-title">✅ Why Choose Us</div>
+    <div class="section-sub">Simple, transparent, and community-driven chitti service.<br>సరళమైన, పారదర్శకమైన చిట్టి సేవలు.</div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-icon">📋</span>
+        <div class="why-title">Transparent & Fair</div>
+        <div class="why-desc">First come, first served — everyone knows their turn. No auctions, no luck, just fairness.</div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">📑</span>
+        <div class="why-title">Clear Terms</div>
+        <div class="why-desc">No hidden charges. You know exactly how much to pay, when, and what you'll get.</div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">⏱️</span>
+        <div class="why-title">Timely Payouts</div>
+        <div class="why-desc">Chitti amounts are disbursed on the scheduled date without delays.</div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🤝</span>
+        <div class="why-title">Community First</div>
+        <div class="why-desc">Built on mutual trust and community support. Help each other grow financially.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div id="contact" class="section-pad" style="background:var(--surface);border-top:1px solid var(--border);">
+    <div class="section-title">📞 Contact Us</div>
+    <div class="section-sub">Ready to join a chitti? Call us or message us on WhatsApp.<br>చిట్టిలో చేరడానికి సిద్ధంగా ఉన్నారా? మాకు కాల్ చేయండి లేదా WhatsAppలో సందేశం పంపండి.</div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-label">Phone / WhatsApp</div>
+            <div class="contact-value"><a href="tel:+9194490XXXXX">+91 94490 XXXXX</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">Kothapet, Hyderabad, Telangana</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Business Hours</div>
+            <div class="contact-value">Mon–Sat: 9:00 AM – 7:00 PM<br>Sun: 9:00 AM – 1:00 PM</div>
+          </div>
+        </div>
+        <a class="wa-btn" href="https://wa.me/9194490XXXXX?text=Hi%20Laavanya%20Chitti!%20I%20want%20to%20know%20more%20about%20your%20chitti%20plans." target="_blank" style="align-self:flex-start">📲 Message on WhatsApp</a>
+      </div>
+
+      <div class="contact-photo-card">
+        <div class="placeholder">
+          <span class="big">🤝</span>
+          <span>Laavanya Chitti</span>
+        </div>
+        <div class="caption">Laavanya Chitti — సరళమైన, పారదర్శకమైన చిట్టి సేవలు. Kothapet, Hyderabad.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="store-name">🤝 Laavanya Chitti</div>
+    <div>Kothapet, Hyderabad &bull; <a href="https://wa.me/9194490XXXXX" target="_blank">WhatsApp</a></div>
+    <div style="margin-top:4px;font-size:11px">&copy; 2026 Laavanya Chitti</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PLANS = [
+  {
+    id:1, amount:25000, emoji:"🌱",
+    name:"Chitti 25K", nameTe:"చిట్టి ₹25,000",
+    before:1250, after:1500,
+    members:20, duration:20,
+    tag:"", tagClass:"",
+    comingSoon:false
+  },
+  {
+    id:2, amount:50000, emoji:"🌿",
+    name:"Chitti 50K", nameTe:"చిట్టి ₹50,000",
+    before:2500, after:3000,
+    members:20, duration:20,
+    tag:"Popular", tagClass:"popular",
+    comingSoon:false
+  },
+  {
+    id:3, amount:100000, emoji:"🌳",
+    name:"Chitti 1 Lakh", nameTe:"చిట్టి ₹1,00,000",
+    before:5000, after:6000,
+    members:20, duration:20,
+    tag:"Premium", tagClass:"premium",
+    comingSoon:false
+  },
+  {
+    id:4, amount:200000, emoji:"🏆",
+    name:"Chitti 2 Lakh", nameTe:"చిట్టి ₹2,00,000",
+    before:10000, after:12000,
+    members:20, duration:20,
+    tag:"Premium", tagClass:"premium",
+    comingSoon:false
+  },
+  {
+    id:5, amount:500000, emoji:"💎",
+    name:"Chitti 5 Lakh", nameTe:"చిట్టి ₹5,00,000",
+    before:null, after:null,
+    members:20, duration:25,
+    tag:"Coming Soon", tagClass:"coming",
+    comingSoon:true
+  }
+];
+
+function fmtRupees(n) {
+  return '₹' + Number(n).toLocaleString('en-IN');
+}
+
+function renderPlans() {
+  const grid = document.getElementById('plans-grid');
+  grid.innerHTML = PLANS.map(p => {
+    const totalCorpus = p.amount * p.members / (p.duration === 25 ? 1 : 1);
+    const monthlyPool = p.before && p.after
+      ? fmtRupees(p.before * p.members) + ' – ' + fmtRupees(p.after * p.members)
+      : 'TBD';
+
+    const beforeHtml = p.before
+      ? `<div class="plan-detail"><span class="label">Before Lifting</span><span class="value primary">${fmtRupees(p.before)}/mo</span></div>`
+      : '';
+    const afterHtml = p.after
+      ? `<div class="plan-detail"><span class="label">After Lifting</span><span class="value accent">${fmtRupees(p.after)}/mo</span></div>`
+      : '';
+
+    const tagHtml = p.tag
+      ? `<span class="plan-tag ${p.tagClass}">${p.tag}</span>`
+      : '';
+
+    const ctaHtml = p.comingSoon
+      ? `<div class="plan-cta" style="background:var(--muted);cursor:default">Coming Soon</div>`
+      : `<a class="plan-cta wa" href="https://wa.me/9194490XXXXX?text=Hi%20Laavanya%20Chitti!%20I%27m%20interested%20in%20${encodeURIComponent(p.name)}." target="_blank">📲 Enquire on WhatsApp</a>`;
+
+    return `<div class="plan-card ${p.comingSoon ? 'coming-soon' : ''}">
+      <div class="plan-head">
+        <span class="plan-emoji">${p.emoji}</span>
+        <div class="plan-name">${p.name}</div>
+        <div class="plan-name-te">${p.nameTe}</div>
+        ${tagHtml}
+      </div>
+      <div class="plan-body">
+        <div class="plan-detail">
+          <span class="label">Chitti Amount</span>
+          <span class="value gold">${fmtRupees(p.amount)}</span>
+        </div>
+        ${beforeHtml}
+        ${afterHtml}
+        <div class="plan-detail">
+          <span class="label">Members</span>
+          <span class="value">${p.members}</span>
+        </div>
+        <div class="plan-detail">
+          <span class="label">Duration</span>
+          <span class="value">${p.duration} months</span>
+        </div>
+        ${ctaHtml}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+renderPlans();
+</script>
+</body>
+</html>
